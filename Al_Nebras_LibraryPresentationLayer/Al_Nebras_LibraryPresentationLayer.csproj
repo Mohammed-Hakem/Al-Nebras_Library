@@ -56,6 +56,12 @@
     <Compile Include="frmAccountSettings.Designer.cs">
       <DependentUpon>frmAccountSettings.cs</DependentUpon>
     </Compile>
+    <Compile Include="frmAddNewResevationScreen.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmAddNewResevationScreen.Designer.cs">
+      <DependentUpon>frmAddNewResevationScreen.cs</DependentUpon>
+    </Compile>
     <Compile Include="frmAdminDashBoard.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -87,6 +93,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Controls\BookInfo.resx">
       <DependentUpon>BookInfo.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmAddNewResevationScreen.resx">
+      <DependentUpon>frmAddNewResevationScreen.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmAdminDashBoard.resx">
       <DependentUpon>frmAdminDashBoard.cs</DependentUpon>

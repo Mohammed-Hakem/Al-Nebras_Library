@@ -150,6 +150,7 @@
             this.btnRefresh.UseCompatibleTextRendering = true;
             this.btnRefresh.UseMnemonic = false;
             this.btnRefresh.UseVisualStyleBackColor = false;
+            this.btnRefresh.Click += new System.EventHandler(this.btnRefresh_Click);
             // 
             // txtSearchBox
             // 
@@ -184,6 +185,7 @@
             this.btnReserve.TabIndex = 26;
             this.btnReserve.Text = "Reserve";
             this.btnReserve.UseVisualStyleBackColor = false;
+            this.btnReserve.Click += new System.EventHandler(this.btnReserve_Click);
             // 
             // lblTitle
             // 
@@ -223,6 +225,7 @@
             this.dgvUserTable.MultiSelect = false;
             this.dgvUserTable.Name = "dgvUserTable";
             this.dgvUserTable.ReadOnly = true;
+            this.dgvUserTable.RowHeadersVisible = false;
             this.dgvUserTable.RowHeadersWidth = 92;
             this.dgvUserTable.RowTemplate.Height = 37;
             this.dgvUserTable.ShowEditingIcon = false;

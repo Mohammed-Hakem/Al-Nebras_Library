@@ -37,7 +37,7 @@ namespace Library_BusinessLayer
             enMode = enModes.Update;
         }
 
-        public static clsAdmin Find(int AdministratorID)
+        public static clsAdmin FindByAdminID(int AdministratorID)
         {
             int UserID = -1; DateTime JoiningDate = DateTime.Now; bool IsActive = false;
 
@@ -46,6 +46,16 @@ namespace Library_BusinessLayer
                 return new clsAdmin(AdministratorID,UserID, JoiningDate, IsActive);
             }
 
+            return null;
+        }
+
+        public static clsAdmin FindByUserID(int UserID)
+        {
+            int AdministratorID = -1; DateTime JoiningDate = DateTime.Now; bool IsActive = false;
+            if (clsAdmineData.GetAdmineInfoByUserID(UserID, ref AdministratorID, ref JoiningDate, ref IsActive))
+            {
+                return new clsAdmin(AdministratorID, UserID, JoiningDate, IsActive);
+            }
             return null;
         }
 

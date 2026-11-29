@@ -33,9 +33,7 @@ namespace Al_Nebras_LibraryPresentationLayer
             cbTableType.Items.Add("Books");
             cbTableType.SelectedIndex = 0;
 
-            _RefreshData();
-
-            
+            RefreshDataBasedOnSelection();
 
             if (dgvUserTable.RowCount > 0)
             {
@@ -54,16 +52,6 @@ namespace Al_Nebras_LibraryPresentationLayer
 
         }
 
-        private void _RefreshData()
-        {
-            if (cbTableType.SelectedIndex == 0)
-            {
-                LoadBooksData();
-            }
-
-            lblDate.Text = DateTime.Now.ToShortDateString().ToString();
-        }
-
         private void dgvAllBooks_CellClick(object sender, DataGridViewCellEventArgs e)
         {
            
@@ -75,11 +63,6 @@ namespace Al_Nebras_LibraryPresentationLayer
         private void btnClose_Click(object sender, EventArgs e)
         {
             this.Close();
-        }
-
-        private void btnRefresh_Click(object sender, EventArgs e)
-        {
-            _RefreshData();
         }
 
         private void CheckAdministrativeLevel(byte Level)
@@ -178,7 +161,7 @@ namespace Al_Nebras_LibraryPresentationLayer
             btnReserve.Enabled = false;
         }
 
-        private void cbTableType_SelectedIndexChanged(object sender, EventArgs e)
+        private void RefreshDataBasedOnSelection()
         {
             switch (cbTableType.SelectedIndex)
             {
@@ -192,6 +175,11 @@ namespace Al_Nebras_LibraryPresentationLayer
                     LoadBooksData();
                     break;
             }
+        }
+
+        private void cbTableType_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            RefreshDataBasedOnSelection();
 
         }
 
@@ -202,5 +190,39 @@ namespace Al_Nebras_LibraryPresentationLayer
             frm.ShowDialog();
             UserDashboard_Load(null, null);
         }
+
+        private void btnReserve_Click(object sender, EventArgs e)
+        {
+            if(clsGlobal.CurrentUser == null)
+            {
+                MessageBox.Show("Please log in to reserve a book.");
+                return;
+            }
+            if (ctrlBookInfo.BookID == -1)
+            {
+                MessageBox.Show("Please select a book to reserve.");
+                return;
+            }
+
+            if (ctrlBookInfo.IsAvailable)
+            {
+                int CopyID = clsBook.GetAvailableCopyIdOfBook(ctrlBookInfo.BookID);
+                frmAddNewResevationScreen frm = new frmAddNewResevationScreen(clsGlobal.CurrentUser.UserID, CopyID);
+                frm.ShowDialog();
+            }
+            else
+            {
+                MessageBox.Show("This book is not available for reservation.");
+            }
+
+
+        }
+
+        private void btnRefresh_Click(object sender, EventArgs e)
+        {
+            RefreshDataBasedOnSelection();
+        }
+
+
     }//Class End
 }

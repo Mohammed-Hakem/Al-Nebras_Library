@@ -69,5 +69,10 @@ namespace Library_BusinessLayer
 
         }
 
+        public static int GetAvailableCopyIdOfBook(int BookID)
+        {
+            return DataAccessLayer.BooksData.GetAvailableCopyIdOfBook(BookID);
+        }
+
     }// Class End
 }

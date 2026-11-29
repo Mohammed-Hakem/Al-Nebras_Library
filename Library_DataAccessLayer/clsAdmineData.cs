@@ -62,6 +62,58 @@ namespace Library_DataAccessLayer
             return isFound;
         }
 
+        public static bool GetAdmineInfoByUserID(int UserID, ref int AdministratorID, ref DateTime JoiningDate, ref bool IsActive)
+        {
+            bool isFound = false;
+
+            SqlConnection connection = new SqlConnection(DataAccessSettings.ConnectionString);
+            string query = @"SELECT * FROM [Library].[dbo].[Administrators]
+                                where UserID = @UserID";
+
+            SqlCommand command = new SqlCommand(query, connection);
+
+            command.Parameters.AddWithValue("@UserID", UserID);
+
+            try
+            {
+                connection.Open();
+                SqlDataReader reader = command.ExecuteReader();
+
+                if (reader.Read())
+                {
+                    // The record was found
+                    isFound = true;
+
+                    JoiningDate = (DateTime)reader["JoiningDate"];
+                    IsActive = ((byte)reader["IsActive"]) == 1 ? true : false;
+                    AdministratorID = (int)reader["AdministratorID"];
+
+
+                }
+                else
+                {
+                    // The record was not found
+                    isFound = false;
+                }
+
+                reader.Close();
+
+
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Error: " + ex.Message);
+                isFound = false;
+            }
+            finally
+            {
+                connection.Close();
+            }
+
+
+            return isFound;
+        }
+
         /*public static bool GetAdmineLoginInfoByAdministratorID(int AdministratorID, ref string UserName, ref string Password, ref bool IsActive)
         {
             bool isFound = false;

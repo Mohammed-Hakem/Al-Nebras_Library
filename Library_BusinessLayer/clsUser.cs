@@ -22,6 +22,8 @@ namespace Library_BusinessLayer
         public string LibraryCardNumber { get; set; }
         public string Password { get; set; }
         public string Username { get; set; }
+
+        public clsAdmin Admin { get { return clsAdmin.FindByAdminID(this.UserID); } }
         public bool IsAdmine { get ; set; }
 
         public bool IsActiveAdmine { get; set; }

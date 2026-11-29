@@ -163,6 +163,35 @@ namespace DataAccessLayer
             return isFound;
         }
 
+        public static int GetAvailableCopyIdOfBook(int BookID)
+        {
+            int AvailableCopyID = -1;
+            SqlConnection connection = new SqlConnection(DataAccessSettings.ConnectionString);
+            string query = @"Select Top 1 BookCopies.CopyID from BookCopies where AvailabilityStatus = 1 and BookID = @BookID";
+            SqlCommand command = new SqlCommand(query, connection);
+            command.Parameters.AddWithValue("@BookID", BookID);
+
+            try
+            {
+                connection.Open();
+                object result = command.ExecuteScalar();
+                if (result != null && int.TryParse(result.ToString(), out int CopyID))
+                {
+                    AvailableCopyID = CopyID;
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Error: " + ex.Message);
+                AvailableCopyID = 0;
+            }
+            finally
+            {
+                connection.Close();
+            }
+            return AvailableCopyID;
+        }
+
 
     }// Class End
 }

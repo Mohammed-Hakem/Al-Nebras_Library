@@ -14,9 +14,11 @@ namespace Al_Nebras_LibraryPresentationLayer.Controls
     public partial class BookInfo : UserControl
     {
         int _BookID = -1;
+
         clsBook Book;
 
         public int BookID { get { return _BookID; } set { _BookID = value; } }
+        public bool IsAvailable { get { return Book?.IsAvailable ?? false; } }
 
         public BookInfo(int BookID)
         {
@@ -42,10 +44,12 @@ namespace Al_Nebras_LibraryPresentationLayer.Controls
                 lblISBN.Text = Book.ISBN;
                 txtAdditionalNotes.Text = Book.AdditionalNotes;
 
+
                 if (Book.IsAvailable)
                 {
                     lblAvailabiltyState.Text = "Available";
                     lblAvailabiltyState.BackColor = Color.DarkSeaGreen;
+
                 }
                 else
                 {

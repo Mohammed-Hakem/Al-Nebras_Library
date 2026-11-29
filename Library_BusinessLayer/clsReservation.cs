@@ -64,10 +64,10 @@ public class clsReservation
         return null;
     }
 
-    private bool _AddNewReservation()
+    private int _AddNewReservation()
     {
         this.ReservationID = clsReservationData.AddNewReservation(CopyID, UserID, ReservationDate, ReservationEnd, IsActive);
-        return this.ReservationID != -1;
+        return this.ReservationID;
     }
 
     private bool _UpdateReservation()
@@ -80,7 +80,7 @@ public class clsReservation
         switch (enMode)
         {
             case enModes.AddNew:
-                if (_AddNewReservation())
+                if (_AddNewReservation() != -1 )
                 {
                     enMode = enModes.Update;
                     return true;
