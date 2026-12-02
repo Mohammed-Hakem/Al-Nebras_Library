@@ -140,10 +140,11 @@ namespace DataAccessLayer
             int rowsAffected = 0;
             SqlConnection connection = new SqlConnection(DataAccessSettings.ConnectionString);
 
-            string query = @" Update  Fines  set Fines.PaymentStatus = 1;";
-
+            string query = @" Update  Fines  set Fines.PaymentStatus = 1 where Fines.FineID = @FineID";
 
             SqlCommand command = new SqlCommand(query, connection);
+
+            command.Parameters.AddWithValue("@FineID", FineID);
 
             try
             {

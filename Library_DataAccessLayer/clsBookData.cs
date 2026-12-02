@@ -167,7 +167,9 @@ namespace DataAccessLayer
         {
             int AvailableCopyID = -1;
             SqlConnection connection = new SqlConnection(DataAccessSettings.ConnectionString);
-            string query = @"Select Top 1 BookCopies.CopyID from BookCopies where AvailabilityStatus = 1 and BookID = @BookID";
+            string query = @" Select Top 1 BookCopies.CopyID from BookCopies 
+                              left join Reservations on Reservations.CopyID = BookCopies.CopyID
+                              where (ReservationID Is Null or IsActive = 0) and BookID = @BookID";
             SqlCommand command = new SqlCommand(query, connection);
             command.Parameters.AddWithValue("@BookID", BookID);
 

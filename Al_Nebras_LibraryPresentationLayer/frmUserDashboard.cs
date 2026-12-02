@@ -27,6 +27,11 @@ namespace Al_Nebras_LibraryPresentationLayer
         }
         DataTable dtUserTableData;
 
+        private void ConvertToUserMode()
+        {
+            cbTableType.Items.AddRange(new object[] { "Reservstion", "Fines" });
+        }
+
         private void UserDashboard_Load(object sender, EventArgs e)
         {
             cbTableType.Items.Clear();
@@ -47,14 +52,18 @@ namespace Al_Nebras_LibraryPresentationLayer
 
             if (IsUser)
             {
-                cbTableType.Items.AddRange(new object[] { "Reservstion", "Fines" });
+                ConvertToUserMode();
             }
 
         }
 
         private void dgvAllBooks_CellClick(object sender, DataGridViewCellEventArgs e)
         {
-           
+            if (cbTableType.SelectedIndex != 0)
+            {
+                return;
+            }
+
             ctrlBookInfo.BookID = int.Parse(dgvUserTable.CurrentRow.Cells[0].Value.ToString());
             ctrlBookInfo.LoadBookInfo();
 
@@ -100,15 +109,22 @@ namespace Al_Nebras_LibraryPresentationLayer
             frmAccountSettings LoginForm = new frmAccountSettings();
             LoginForm.DataBack += CheckAdministrativeLevel;
             LoginForm.ShowDialog();
-            UserDashboard_Load(null, null);
+            ConvertToUserMode();
         }
 
         private void btnAdminDashboard_Click(object sender, EventArgs e)
         {
             if (AdministrativeLevel == 2)
             {
-                frmAdminDashBoard frm = new frmAdminDashBoard();
-                frm.ShowDialog();
+                if (clsGlobal.CurrentUser.Admine.IsActive)
+                {
+                    frmAdminDashBoard frm = new frmAdminDashBoard();
+                    frm.ShowDialog();
+                }
+                else
+                {
+                    MessageBox.Show("     Your admin account is not active.\nPlease contact the system administrator.", "Inactive Admin Account", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                }
             }
 
         }
@@ -120,12 +136,23 @@ namespace Al_Nebras_LibraryPresentationLayer
 
             dgvUserTable.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.DisplayedCells;
 
+            if (cbFullDetails.Checked)
+            {
+                dgvUserTable.Columns[3].Visible = true;
+                dgvUserTable.Columns[4].Visible = true;
+                dgvUserTable.Columns[5].Visible = true;
+                dgvUserTable.Columns[6].Visible = true;
+                dgvUserTable.Columns[7].Visible = true;
+            }
+            else
+            {
+                dgvUserTable.Columns[3].Visible = false;
+                dgvUserTable.Columns[4].Visible = false;
+                dgvUserTable.Columns[5].Visible = false;
+                dgvUserTable.Columns[6].Visible = false;
+                dgvUserTable.Columns[7].Visible = false;
 
-            dgvUserTable.Columns[3].Visible = false;
-            dgvUserTable.Columns[4].Visible = false;
-            dgvUserTable.Columns[5].Visible = false;
-            dgvUserTable.Columns[6].Visible = false;
-            dgvUserTable.Columns[7].Visible = false;
+            }
 
             dgvUserTable.Columns[8].HeaderText = "Availability";
 
@@ -167,20 +194,23 @@ namespace Al_Nebras_LibraryPresentationLayer
             {
                 case 1:
                     LoadReservationsData();
+                    dgvUserTable.ContextMenuStrip = null;
                     break;
                 case 2:
                     LoadFinesData();
+                    dgvUserTable.ContextMenuStrip = cmsFinesMenu;
                     break;
                 default:
                     LoadBooksData();
+                    dgvUserTable.ContextMenuStrip = cmsBooksMenu;
                     break;
             }
+
         }
 
         private void cbTableType_SelectedIndexChanged(object sender, EventArgs e)
         {
             RefreshDataBasedOnSelection();
-
         }
 
         private void btnAccountSettings_Click(object sender, EventArgs e)
@@ -188,7 +218,7 @@ namespace Al_Nebras_LibraryPresentationLayer
             frmAccountSettings frm = new frmAccountSettings(frmAccountSettings.enMode.ShowAccountInfo);
             frm.DataBack += CheckAdministrativeLevel;
             frm.ShowDialog();
-            UserDashboard_Load(null, null);
+            RefreshDataBasedOnSelection();
         }
 
         private void btnReserve_Click(object sender, EventArgs e)
@@ -215,7 +245,7 @@ namespace Al_Nebras_LibraryPresentationLayer
                 MessageBox.Show("This book is not available for reservation.");
             }
 
-
+            RefreshDataBasedOnSelection();
         }
 
         private void btnRefresh_Click(object sender, EventArgs e)
@@ -223,6 +253,9 @@ namespace Al_Nebras_LibraryPresentationLayer
             RefreshDataBasedOnSelection();
         }
 
-
+        private void payToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            clsFine.SetAsPaid(int.Parse(dgvUserTable.CurrentRow.Cells[0].Value.ToString()));
+        }
     }//Class End
 }

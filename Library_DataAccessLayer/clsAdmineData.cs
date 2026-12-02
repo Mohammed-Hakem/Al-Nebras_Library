@@ -33,7 +33,7 @@ namespace Library_DataAccessLayer
                     isFound = true;
 
                     JoiningDate = (DateTime)reader["JoiningDate"];
-                    IsActive = ((byte)reader["IsActive"]) == 1 ? true : false;
+                    IsActive = (bool)reader["IsActive"];
                     UserID = (int)reader["UserID"];
 
 
@@ -85,7 +85,7 @@ namespace Library_DataAccessLayer
                     isFound = true;
 
                     JoiningDate = (DateTime)reader["JoiningDate"];
-                    IsActive = ((byte)reader["IsActive"]) == 1 ? true : false;
+                    IsActive = (bool)reader["IsActive"];
                     AdministratorID = (int)reader["AdministratorID"];
 
 
@@ -113,57 +113,6 @@ namespace Library_DataAccessLayer
 
             return isFound;
         }
-
-        /*public static bool GetAdmineLoginInfoByAdministratorID(int AdministratorID, ref string UserName, ref string Password, ref bool IsActive)
-        {
-            bool isFound = false;
-
-            SqlConnection connection = new SqlConnection(DataAccessSettings.ConnectionString);
-            string query = @"SELECT UserName,Password,IsActive FROM [Library].[dbo].[Administrators]
-                                where AdministratorID = @AdministratorID";
-
-            SqlCommand command = new SqlCommand(query, connection);
-
-            command.Parameters.AddWithValue("@AdministratorID", AdministratorID);
-
-            try
-            {
-                connection.Open();
-                SqlDataReader reader = command.ExecuteReader();
-
-                if (reader.Read())
-                {
-                    // The record was found
-                    isFound = true;
-
-                    Password = (string)reader["Password"];
-                    UserName = (string)reader["UserName"];
-                    IsActive = ((byte)reader["IsActive"]) == 1 ? true : false;
-                }
-                else
-                {
-                    // The record was not found
-                    isFound = false;
-                }
-
-                reader.Close();
-
-
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine("Error: " + ex.Message);
-                isFound = false;
-            }
-            finally
-            {
-                connection.Close();
-            }
-
-
-            return isFound;
-        }
-        */
 
         public static bool UpdateAdmineActivationState(int AdministratorID, ref bool NewActivationState)
         {

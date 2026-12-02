@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this.components = new System.ComponentModel.Container();
             this.lblDate = new System.Windows.Forms.Label();
             this.btnClose = new System.Windows.Forms.Button();
             this.panel1 = new System.Windows.Forms.Panel();
@@ -41,10 +42,17 @@
             this.lblTitle = new System.Windows.Forms.Label();
             this.button1 = new System.Windows.Forms.Button();
             this.dgvUserTable = new System.Windows.Forms.DataGridView();
-            this.ctrlBookInfo = new Al_Nebras_LibraryPresentationLayer.Controls.BookInfo();
             this.btnAccountSettings = new System.Windows.Forms.Button();
+            this.cmsBooksMenu = new System.Windows.Forms.ContextMenuStrip(this.components);
+            this.reserveToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.cmsFinesMenu = new System.Windows.Forms.ContextMenuStrip(this.components);
+            this.payToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.ctrlBookInfo = new Al_Nebras_LibraryPresentationLayer.Controls.BookInfo();
+            this.cbFullDetails = new System.Windows.Forms.CheckBox();
             this.panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvUserTable)).BeginInit();
+            this.cmsBooksMenu.SuspendLayout();
+            this.cmsFinesMenu.SuspendLayout();
             this.SuspendLayout();
             // 
             // lblDate
@@ -73,6 +81,7 @@
             // 
             // panel1
             // 
+            this.panel1.Controls.Add(this.cbFullDetails);
             this.panel1.Controls.Add(this.cbTableType);
             this.panel1.Controls.Add(this.btnLogin);
             this.panel1.Controls.Add(this.btnAdminDashboard);
@@ -217,6 +226,7 @@
             // 
             this.dgvUserTable.AllowUserToAddRows = false;
             this.dgvUserTable.AllowUserToDeleteRows = false;
+            this.dgvUserTable.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.AllCells;
             this.dgvUserTable.BackgroundColor = System.Drawing.SystemColors.ButtonHighlight;
             this.dgvUserTable.ColumnHeadersHeight = 100;
             this.dgvUserTable.Cursor = System.Windows.Forms.Cursors.Hand;
@@ -228,6 +238,7 @@
             this.dgvUserTable.RowHeadersVisible = false;
             this.dgvUserTable.RowHeadersWidth = 92;
             this.dgvUserTable.RowTemplate.Height = 37;
+            this.dgvUserTable.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dgvUserTable.ShowEditingIcon = false;
             this.dgvUserTable.ShowRowErrors = false;
             this.dgvUserTable.Size = new System.Drawing.Size(2492, 845);
@@ -235,17 +246,6 @@
             this.dgvUserTable.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvAllBooks_CellClick);
             this.dgvUserTable.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvAllBooks_CellClick);
             this.dgvUserTable.CellContentDoubleClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvAllBooks_CellClick);
-            // 
-            // ctrlBookInfo
-            // 
-            this.ctrlBookInfo.BookID = -1;
-            this.ctrlBookInfo.Enabled = false;
-            this.ctrlBookInfo.Location = new System.Drawing.Point(14, 1173);
-            this.ctrlBookInfo.Margin = new System.Windows.Forms.Padding(0);
-            this.ctrlBookInfo.Name = "ctrlBookInfo";
-            this.ctrlBookInfo.Size = new System.Drawing.Size(2492, 551);
-            this.ctrlBookInfo.TabIndex = 30;
-            this.ctrlBookInfo.Visible = false;
             // 
             // btnAccountSettings
             // 
@@ -265,6 +265,58 @@
             this.btnAccountSettings.Visible = false;
             this.btnAccountSettings.Click += new System.EventHandler(this.btnAccountSettings_Click);
             // 
+            // cmsBooksMenu
+            // 
+            this.cmsBooksMenu.ImageScalingSize = new System.Drawing.Size(36, 36);
+            this.cmsBooksMenu.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.reserveToolStripMenuItem});
+            this.cmsBooksMenu.Name = "cmsBooksMenu";
+            this.cmsBooksMenu.Size = new System.Drawing.Size(185, 48);
+            // 
+            // reserveToolStripMenuItem
+            // 
+            this.reserveToolStripMenuItem.Name = "reserveToolStripMenuItem";
+            this.reserveToolStripMenuItem.Size = new System.Drawing.Size(184, 44);
+            this.reserveToolStripMenuItem.Text = "Reserve";
+            this.reserveToolStripMenuItem.Click += new System.EventHandler(this.btnReserve_Click);
+            // 
+            // cmsFinesMenu
+            // 
+            this.cmsFinesMenu.ImageScalingSize = new System.Drawing.Size(36, 36);
+            this.cmsFinesMenu.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.payToolStripMenuItem});
+            this.cmsFinesMenu.Name = "cmsFinesMenu";
+            this.cmsFinesMenu.Size = new System.Drawing.Size(136, 48);
+            // 
+            // payToolStripMenuItem
+            // 
+            this.payToolStripMenuItem.Name = "payToolStripMenuItem";
+            this.payToolStripMenuItem.Size = new System.Drawing.Size(135, 44);
+            this.payToolStripMenuItem.Text = "Pay";
+            this.payToolStripMenuItem.Click += new System.EventHandler(this.payToolStripMenuItem_Click);
+            // 
+            // ctrlBookInfo
+            // 
+            this.ctrlBookInfo.BookID = -1;
+            this.ctrlBookInfo.Enabled = false;
+            this.ctrlBookInfo.Location = new System.Drawing.Point(14, 1173);
+            this.ctrlBookInfo.Margin = new System.Windows.Forms.Padding(0);
+            this.ctrlBookInfo.Name = "ctrlBookInfo";
+            this.ctrlBookInfo.Size = new System.Drawing.Size(2492, 551);
+            this.ctrlBookInfo.TabIndex = 30;
+            this.ctrlBookInfo.Visible = false;
+            // 
+            // cbFullDetails
+            // 
+            this.cbFullDetails.AutoSize = true;
+            this.cbFullDetails.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.cbFullDetails.Location = new System.Drawing.Point(1648, 249);
+            this.cbFullDetails.Name = "cbFullDetails";
+            this.cbFullDetails.Size = new System.Drawing.Size(273, 52);
+            this.cbFullDetails.TabIndex = 37;
+            this.cbFullDetails.Text = "Full Details";
+            this.cbFullDetails.UseVisualStyleBackColor = true;
+            // 
             // frmUserDashboard
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(14F, 29F);
@@ -281,6 +333,8 @@
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvUserTable)).EndInit();
+            this.cmsBooksMenu.ResumeLayout(false);
+            this.cmsFinesMenu.ResumeLayout(false);
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -302,5 +356,10 @@
         private System.Windows.Forms.Button btnLogin;
         private System.Windows.Forms.ComboBox cbTableType;
         private System.Windows.Forms.Button btnAccountSettings;
+        private System.Windows.Forms.ContextMenuStrip cmsBooksMenu;
+        private System.Windows.Forms.ContextMenuStrip cmsFinesMenu;
+        private System.Windows.Forms.ToolStripMenuItem reserveToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem payToolStripMenuItem;
+        private System.Windows.Forms.CheckBox cbFullDetails;
     }
 }

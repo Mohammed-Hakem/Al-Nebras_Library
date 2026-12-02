@@ -40,7 +40,7 @@ namespace Al_Nebras_LibraryPresentationLayer.Controls
 
                 lblBookTitle.Text = Book.Title;
                 lblGenre.Text = Book.Genre;
-                lblPublishmentDate.Text = Book.PublishmentDate.ToString();
+                lblPublishmentYear.Text = Book.PublishmentYear.Year.ToString();
                 lblISBN.Text = Book.ISBN;
                 txtAdditionalNotes.Text = Book.AdditionalNotes;
 

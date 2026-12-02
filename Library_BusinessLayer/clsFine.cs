@@ -74,6 +74,17 @@ namespace Library_BusinessLayer
             return false;
         }
 
+        public static bool SetAsPaid(int FineID)
+        {
+            if (clsFineData.setFineAsPaid(FineID))
+            {
+                return true;
+            }
+
+            return false;
+        }
+
+
         public bool Save()
         {
             switch (enMode)

@@ -22,7 +22,7 @@ namespace Library_BusinessLayer
             AdministratorID = -1;
             UserID = -1;
             JoiningDate = DateTime.Now;
-            IsActive = true;
+            IsActive = false;
 
             enMode = enModes.AddNew;
         }

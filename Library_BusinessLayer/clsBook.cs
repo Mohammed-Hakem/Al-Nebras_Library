@@ -14,7 +14,7 @@ namespace Library_BusinessLayer
         public string ISBN { get; set; }
         public string Genre { get; set; }
         public string AdditionalNotes { get; set; }
-        public DateTime PublishmentDate { get; set; }
+        public DateTime PublishmentYear { get; set; }
 
         public string IsAvailableString { get { return (IsAvailable) ? "Available" : "Unvailable"; } }
 
@@ -29,7 +29,7 @@ namespace Library_BusinessLayer
             ISBN = "";
             Genre = "";
             AdditionalNotes = "";
-            PublishmentDate = DateTime.Now;
+            PublishmentYear = DateTime.Now;
             TotalCopies = 0;
 
             enMode = enModes.AddNew;
@@ -41,7 +41,7 @@ namespace Library_BusinessLayer
             this.BookID = BookID;
             this.Genre = Genre;
             this.AdditionalNotes = AdditionalNotes;
-            this.PublishmentDate = PublicationDate;
+            this.PublishmentYear = PublicationDate;
             this.Title = Title;
             this.IsAvailable = IsAvailable;
             this.TotalCopies = TotalCopies;

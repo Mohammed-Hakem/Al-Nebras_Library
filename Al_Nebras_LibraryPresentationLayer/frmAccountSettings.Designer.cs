@@ -39,8 +39,6 @@
             this.pnlLoginPanel = new System.Windows.Forms.Panel();
             this.lblWrongData = new System.Windows.Forms.Label();
             this.pnlAcountInfo = new System.Windows.Forms.Panel();
-            this.lblInactive = new System.Windows.Forms.Label();
-            this.btnConfirm = new System.Windows.Forms.Button();
             this.llblEdit = new System.Windows.Forms.LinkLabel();
             this.btnLogOut = new System.Windows.Forms.Button();
             this.label6 = new System.Windows.Forms.Label();
@@ -55,6 +53,8 @@
             this.button2 = new System.Windows.Forms.Button();
             this.label4 = new System.Windows.Forms.Label();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
+            this.btnConfirm = new System.Windows.Forms.Button();
+            this.lblInactive = new System.Windows.Forms.Label();
             this.pnlLoginPanel.SuspendLayout();
             this.pnlAcountInfo.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
@@ -204,34 +204,6 @@
             this.pnlAcountInfo.TabIndex = 34;
             this.pnlAcountInfo.Visible = false;
             // 
-            // lblInactive
-            // 
-            this.lblInactive.AutoSize = true;
-            this.lblInactive.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblInactive.ForeColor = System.Drawing.Color.Gray;
-            this.lblInactive.Location = new System.Drawing.Point(599, 455);
-            this.lblInactive.Name = "lblInactive";
-            this.lblInactive.Size = new System.Drawing.Size(173, 48);
-            this.lblInactive.TabIndex = 42;
-            this.lblInactive.Text = "Inactive";
-            this.lblInactive.Visible = false;
-            // 
-            // btnConfirm
-            // 
-            this.btnConfirm.BackColor = System.Drawing.Color.DarkSeaGreen;
-            this.btnConfirm.Enabled = false;
-            this.btnConfirm.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnConfirm.Location = new System.Drawing.Point(901, 885);
-            this.btnConfirm.Margin = new System.Windows.Forms.Padding(2);
-            this.btnConfirm.Name = "btnConfirm";
-            this.btnConfirm.Size = new System.Drawing.Size(203, 83);
-            this.btnConfirm.TabIndex = 53;
-            this.btnConfirm.Text = "Confirm";
-            this.btnConfirm.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
-            this.btnConfirm.UseVisualStyleBackColor = false;
-            this.btnConfirm.Visible = false;
-            this.btnConfirm.Click += new System.EventHandler(this.btnConfirm_Click);
-            // 
             // llblEdit
             // 
             this.llblEdit.AutoSize = true;
@@ -346,7 +318,7 @@
             // 
             this.lblCurrentUserUsername.AutoSize = true;
             this.lblCurrentUserUsername.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblCurrentUserUsername.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
+            this.lblCurrentUserUsername.ForeColor = System.Drawing.Color.DimGray;
             this.lblCurrentUserUsername.Location = new System.Drawing.Point(395, 385);
             this.lblCurrentUserUsername.Name = "lblCurrentUserUsername";
             this.lblCurrentUserUsername.Size = new System.Drawing.Size(113, 48);
@@ -394,6 +366,34 @@
             this.pictureBox1.Size = new System.Drawing.Size(256, 256);
             this.pictureBox1.TabIndex = 36;
             this.pictureBox1.TabStop = false;
+            // 
+            // btnConfirm
+            // 
+            this.btnConfirm.BackColor = System.Drawing.Color.DarkSeaGreen;
+            this.btnConfirm.Enabled = false;
+            this.btnConfirm.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnConfirm.Location = new System.Drawing.Point(901, 885);
+            this.btnConfirm.Margin = new System.Windows.Forms.Padding(2);
+            this.btnConfirm.Name = "btnConfirm";
+            this.btnConfirm.Size = new System.Drawing.Size(203, 83);
+            this.btnConfirm.TabIndex = 53;
+            this.btnConfirm.Text = "Confirm";
+            this.btnConfirm.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
+            this.btnConfirm.UseVisualStyleBackColor = false;
+            this.btnConfirm.Visible = false;
+            this.btnConfirm.Click += new System.EventHandler(this.btnConfirm_Click);
+            // 
+            // lblInactive
+            // 
+            this.lblInactive.AutoSize = true;
+            this.lblInactive.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblInactive.ForeColor = System.Drawing.Color.Gray;
+            this.lblInactive.Location = new System.Drawing.Point(599, 455);
+            this.lblInactive.Name = "lblInactive";
+            this.lblInactive.Size = new System.Drawing.Size(173, 48);
+            this.lblInactive.TabIndex = 42;
+            this.lblInactive.Text = "Inactive";
+            this.lblInactive.Visible = false;
             // 
             // frmAccountSettings
             // 

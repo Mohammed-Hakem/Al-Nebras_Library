@@ -23,8 +23,8 @@ namespace Library_BusinessLayer
         public string Password { get; set; }
         public string Username { get; set; }
 
-        public clsAdmin Admin { get { return clsAdmin.FindByAdminID(this.UserID); } }
-        public bool IsAdmine { get ; set; }
+        public clsAdmin Admine { get; set; }
+        public bool IsAdmine { get ; set; } 
 
         public bool IsActiveAdmine { get; set; }
 
@@ -39,6 +39,7 @@ namespace Library_BusinessLayer
             Username = "";
             IsAdmine = false;
             IsActiveAdmine = false;
+            Admine = null;
 
             enMode = enModes.AddNew;
         }
@@ -53,7 +54,8 @@ namespace Library_BusinessLayer
             this.LibraryCardNumber = LibraryCardNumber;
             this.Password = Password;
             this.Username = Username;
-            this.IsAdmine = IsAdmin;
+            this.Admine = clsAdmin.FindByUserID(this.UserID);
+            this.IsAdmine = Admine != null;
             this.IsActiveAdmine = clsAdmin.IsActiveAdmine(this.UserID);
 
             enMode = enModes.Update;

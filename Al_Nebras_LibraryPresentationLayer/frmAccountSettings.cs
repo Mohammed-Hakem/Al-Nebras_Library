@@ -50,8 +50,25 @@ namespace Al_Nebras_LibraryPresentationLayer
                 lblCurrentUserFullName.Text = clsGlobal.CurrentUser.Name;
                 lblCurrentUserUsername.Text = '@' + clsGlobal.CurrentUser.Username;
                 lblAdmin.Visible = clsGlobal.CurrentUser.IsAdmine;
-                lblActive.Visible = clsGlobal.CurrentUser.IsActiveAdmine;
-                lblInactive.Visible = !clsGlobal.CurrentUser.IsActiveAdmine;
+
+                if (clsGlobal.CurrentUser.IsAdmine)
+                {
+                    if (clsGlobal.CurrentUser.Admine.IsActive)
+                    {
+                        lblActive.Visible = true;
+                        lblInactive.Visible = false;
+                    }
+                    else
+                    {
+                        lblActive.Visible = false;
+                        lblInactive.Visible = true;
+                    }
+                }
+                else
+                {
+                    lblActive.Visible = false;
+                    lblInactive.Visible = false;
+                }
             }
             else
             {
@@ -59,6 +76,7 @@ namespace Al_Nebras_LibraryPresentationLayer
                 lblCurrentUserUsername.Text = "@Gest";
                 lblAdmin.Visible = false;
                 lblInactive.Visible = false;
+
             }
         }
 
@@ -162,8 +180,6 @@ namespace Al_Nebras_LibraryPresentationLayer
                 btnLogin_Click(null, null);
             }
         }
-
-
 
         private void EditMode(bool EditMode)
         {

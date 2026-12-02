@@ -13,7 +13,7 @@ namespace DataAccessLayer
             DataTable dt = new DataTable();
             SqlConnection connection = new SqlConnection(DataAccessSettings.ConnectionString);
 
-            string query = "Select * From Reservation where UserID = @UserID";
+            string query = "Select * From Reservations where UserID = @UserID";
 
             SqlCommand command = new SqlCommand(query, connection);
 
@@ -47,12 +47,12 @@ namespace DataAccessLayer
 
             return dt;
         }
-        public static DataTable GetAllReservationByUserID()
+        public static DataTable GetAllReservation()
         {
             DataTable dt = new DataTable();
             SqlConnection connection = new SqlConnection(DataAccessSettings.ConnectionString);
 
-            string query = "Select * From Reservation";
+            string query = "Select * From Reservations";
 
             SqlCommand command = new SqlCommand(query, connection);
 
@@ -182,6 +182,58 @@ namespace DataAccessLayer
             return isFound;
         }
 
+        public static bool GetReservationInfoByCopyID(int CopyID, ref int ReservationID, ref int UserID, ref DateTime ReservationDate,
+                                              ref DateTime ReservationEnd, ref bool IsActive)
+        {
+            bool isFound = false;
+
+            SqlConnection connection = new SqlConnection(DataAccessSettings.ConnectionString);
+            string query = "SELECT * FROM Reservations WHERE CopyID = @CopyID";
+
+            SqlCommand command = new SqlCommand(query, connection);
+
+            command.Parameters.AddWithValue("@CopyID", CopyID);
+
+            try
+            {
+                connection.Open();
+                SqlDataReader reader = command.ExecuteReader();
+
+                if (reader.Read())
+                {
+                    // The record was found
+                    isFound = true;
+
+                    ReservationID = (int)reader["ReservationID"];
+                    UserID = (int)reader["UserID"];
+                    ReservationDate = (DateTime)reader["ReservationDate"];
+                    ReservationEnd = (DateTime)reader["ReservationEnd"];
+                    IsActive = (byte)reader["IsActive"] == 1 ? true : false;
+                }
+                else
+                {
+                    // The record was not found
+                    isFound = false;
+                }
+
+                reader.Close();
+
+
+            }
+            catch (Exception ex)
+            {
+                //Console.WriteLine("Error: " + ex.Message);
+                isFound = false;
+            }
+            finally
+            {
+                connection.Close();
+            }
+
+
+            return isFound;
+        }
+
         public static bool UpdateReservation(int ReservationID, DateTime ReservationDate , DateTime ReservationEnd, bool IsActive)
         {
             int rowsAffected = 0;
@@ -218,5 +270,32 @@ namespace DataAccessLayer
             return rowsAffected > 0;
         }
 
-    }//Class End
+        public static bool DeactivateReservation(int ReservationID)
+        {
+            int rowsAffected = 0;
+            SqlConnection connection = new SqlConnection(DataAccessSettings.ConnectionString);
+            string query = @"UPDATE [Reservations]
+                              SET [IsActive] = 0
+                             WHERE ReservationID = @ReservationID;";
+            SqlCommand command = new SqlCommand(query, connection);
+            command.Parameters.AddWithValue("@ReservationID", ReservationID);
+            try
+            {
+                connection.Open();
+                rowsAffected = command.ExecuteNonQuery();
+            }
+            catch (Exception ex)
+            {
+                //Console.WriteLine("Error: " + ex.Message);
+            }
+            finally
+            {
+                connection.Close();
+            }
+
+            return rowsAffected > 0;
+
+        }
+
+        }//Class End
 }
