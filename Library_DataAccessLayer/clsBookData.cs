@@ -11,15 +11,7 @@ namespace DataAccessLayer
         public static DataTable GetAllBooks()
         {
             DataTable dt = new DataTable();
-            SqlConnection connection = new SqlConnection(DataAccessSettings.ConnectionString);
-
-            //string query =
-            //  @" SELECT Books.BookID, Title, PublicationDate, Genre, AdditionalDetails, AvailabilityStatus, 
-            //  COUNT(BookCopies.BookID) AS [Number of copies]
-            //     FROM Books INNER JOIN BookCopies ON BookCopies.BookID = Books.BookID
-            //     GROUP BY Books.BookID, Title, PublicationDate, Genre, AdditionalDetails, AvailabilityStatus;
-
-            //  ";
+            SqlConnection connection = new SqlConnection(DataAccessSettings.ConnectionString); 
 
             string query = "Select * From [Library].[dbo].[BooksDetails]";
 
@@ -106,14 +98,16 @@ namespace DataAccessLayer
             SqlConnection connection = new SqlConnection(DataAccessSettings.ConnectionString);
             string query = @"SELECT [BookID]
                              ,[Title]
-                             ,[PublicationDate]
                              ,[Genre]
-                             ,[AdditionalDetails]
-                             ,[AvailabilityStates]
-                             ,[TotalCopies]
                              ,[ISBN]
+                             ,[PublicationDate]
+                             ,[AdditionalDetails]
+                             ,[TotalCopies]
+                             ,[AvailableCopies]
+                             ,[AvailabilityStates]
                              FROM [Library].[dbo].[BooksDetails]
-                                where BookID = @BookID";
+
+                             where BookID = @BookID";
 
             SqlCommand command = new SqlCommand(query, connection);
 
@@ -134,9 +128,7 @@ namespace DataAccessLayer
                     PublicationDate = (DateTime)reader["PublicationDate"];
                     Title = (string)reader["Title"];
                     AdditionalDetails = (string)reader["AdditionalDetails"];
-                    if((int)reader["AvailabilityStates"] == 1)
-                        IsAvailable = true;
-                    else IsAvailable = false;
+                    IsAvailable = (int)reader["AvailabilityStates"] > 0;
                     TotalCopies = (int)reader["TotalCopies"];
                 }
                 else

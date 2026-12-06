@@ -18,7 +18,6 @@ namespace Al_Nebras_LibraryPresentationLayer
     {
         private bool IsUser = false;
         private bool IsAdministrator = false;
-
         private byte AdministrativeLevel = 0;
 
         public frmUserDashboard()
@@ -26,7 +25,7 @@ namespace Al_Nebras_LibraryPresentationLayer
             InitializeComponent();
         }
         DataTable dtUserTableData;
-
+        
         private void ConvertToUserMode()
         {
             cbTableType.Items.AddRange(new object[] { "Reservstion", "Fines" });
@@ -55,6 +54,7 @@ namespace Al_Nebras_LibraryPresentationLayer
                 ConvertToUserMode();
             }
 
+            lblDate.Text = DateTime.Now.ToString("dd/MM/yyyy");
         }
 
         private void dgvAllBooks_CellClick(object sender, DataGridViewCellEventArgs e)
@@ -257,5 +257,7 @@ namespace Al_Nebras_LibraryPresentationLayer
         {
             clsFine.SetAsPaid(int.Parse(dgvUserTable.CurrentRow.Cells[0].Value.ToString()));
         }
+
+       
     }//Class End
 }

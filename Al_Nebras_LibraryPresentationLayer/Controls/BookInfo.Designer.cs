@@ -108,9 +108,9 @@
             this.label7.Location = new System.Drawing.Point(476, 152);
             this.label7.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(327, 40);
+            this.label7.Size = new System.Drawing.Size(305, 40);
             this.label7.TabIndex = 6;
-            this.label7.Text = "Publishment Year:";
+            this.label7.Text = "Publication Year:";
             // 
             // lblGenre
             // 
@@ -139,7 +139,7 @@
             this.txtAdditionalNotes.BackColor = System.Drawing.SystemColors.InactiveCaption;
             this.txtAdditionalNotes.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtAdditionalNotes.Location = new System.Drawing.Point(819, 283);
-            this.txtAdditionalNotes.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.txtAdditionalNotes.Margin = new System.Windows.Forms.Padding(2);
             this.txtAdditionalNotes.Multiline = true;
             this.txtAdditionalNotes.Name = "txtAdditionalNotes";
             this.txtAdditionalNotes.ReadOnly = true;
@@ -156,7 +156,7 @@
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(383, 48);
             this.label2.TabIndex = 12;
-            this.label2.Text = "Availability States:";
+            this.label2.Text = "Availability Status:";
             // 
             // pictureBox1
             // 
@@ -164,7 +164,7 @@
             this.pictureBox1.Image = global::Al_Nebras_LibraryPresentationLayer.Properties.Resources.BookIcon1;
             this.pictureBox1.InitialImage = ((System.Drawing.Image)(resources.GetObject("pictureBox1.InitialImage")));
             this.pictureBox1.Location = new System.Drawing.Point(30, 29);
-            this.pictureBox1.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.pictureBox1.Margin = new System.Windows.Forms.Padding(2);
             this.pictureBox1.Name = "pictureBox1";
             this.pictureBox1.Size = new System.Drawing.Size(425, 415);
             this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
@@ -210,7 +210,7 @@
             this.Controls.Add(this.lblAdditionalNotes);
             this.Controls.Add(this.lblBookTitle);
             this.Controls.Add(this.label1);
-            this.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.Margin = new System.Windows.Forms.Padding(2);
             this.Name = "BookInfo";
             this.Size = new System.Drawing.Size(1640, 571);
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();

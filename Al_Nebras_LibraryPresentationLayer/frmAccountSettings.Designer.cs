@@ -41,7 +41,7 @@
             this.pnlAcountInfo = new System.Windows.Forms.Panel();
             this.llblEdit = new System.Windows.Forms.LinkLabel();
             this.btnLogOut = new System.Windows.Forms.Button();
-            this.label6 = new System.Windows.Forms.Label();
+            this.lblDate = new System.Windows.Forms.Label();
             this.txtNewPassword = new System.Windows.Forms.TextBox();
             this.txtNewUsername = new System.Windows.Forms.TextBox();
             this.lblNewPassword = new System.Windows.Forms.Label();
@@ -183,7 +183,7 @@
             // 
             this.pnlAcountInfo.Controls.Add(this.llblEdit);
             this.pnlAcountInfo.Controls.Add(this.btnLogOut);
-            this.pnlAcountInfo.Controls.Add(this.label6);
+            this.pnlAcountInfo.Controls.Add(this.lblDate);
             this.pnlAcountInfo.Controls.Add(this.txtNewPassword);
             this.pnlAcountInfo.Controls.Add(this.txtNewUsername);
             this.pnlAcountInfo.Controls.Add(this.lblNewPassword);
@@ -233,16 +233,16 @@
             this.btnLogOut.UseVisualStyleBackColor = false;
             this.btnLogOut.Click += new System.EventHandler(this.btnLogOut_Click);
             // 
-            // label6
+            // lblDate
             // 
-            this.label6.AutoSize = true;
-            this.label6.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label6.ForeColor = System.Drawing.Color.DimGray;
-            this.label6.Location = new System.Drawing.Point(3, 1000);
-            this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(79, 36);
-            this.label6.TabIndex = 48;
-            this.label6.Text = "Time";
+            this.lblDate.AutoSize = true;
+            this.lblDate.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblDate.ForeColor = System.Drawing.Color.DimGray;
+            this.lblDate.Location = new System.Drawing.Point(3, 1000);
+            this.lblDate.Name = "lblDate";
+            this.lblDate.Size = new System.Drawing.Size(76, 36);
+            this.lblDate.TabIndex = 48;
+            this.lblDate.Text = "Date";
             // 
             // txtNewPassword
             // 
@@ -403,7 +403,7 @@
             this.Controls.Add(this.pnlAcountInfo);
             this.Controls.Add(this.pnlLoginPanel);
             this.Name = "frmAccountSettings";
-            this.Text = "AdminLogin";
+            this.Text = "Login";
             this.Load += new System.EventHandler(this.frmAccountSettings_Load);
             this.pnlLoginPanel.ResumeLayout(false);
             this.pnlLoginPanel.PerformLayout();
@@ -435,7 +435,7 @@
         private System.Windows.Forms.Label lblActive;
         private System.Windows.Forms.Label lblInactive;
         private System.Windows.Forms.Label lblAdmin;
-        private System.Windows.Forms.Label label6;
+        private System.Windows.Forms.Label lblDate;
         private System.Windows.Forms.TextBox txtNewPassword;
         private System.Windows.Forms.TextBox txtNewUsername;
         private System.Windows.Forms.Label lblNewPassword;

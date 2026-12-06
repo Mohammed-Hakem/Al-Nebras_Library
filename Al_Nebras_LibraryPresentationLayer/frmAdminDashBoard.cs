@@ -23,8 +23,6 @@ namespace PresentationLayer
         {
             dtAmineTableData = clsReservation.GetAllReservations();
             dgvAdmineDataTable.DataSource = dtAmineTableData;
-            //dgvReservationsTable.Visible = true;
-            //dgvFinesTable.Visible = false;
             dgvAdmineDataTable.ContextMenuStrip = cmsReservationsMenu;
         }
 
@@ -32,8 +30,6 @@ namespace PresentationLayer
         {
             dtAmineTableData = clsFine.GetAllFines();
             dgvAdmineDataTable.DataSource = dtAmineTableData;
-            //dgvAdmineTableDataTable.Visible = false;
-            //dgvFinesTable.Visible = true;
             dgvAdmineDataTable.ContextMenuStrip = cmsFinesMenu;
         }
 
@@ -63,6 +59,7 @@ namespace PresentationLayer
                 dgvAdmineDataTable.DefaultCellStyle.WrapMode = DataGridViewTriState.True;
                 dgvAdmineDataTable.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells;
             }
+            lblDate.Text = DateTime.Now.ToString("dd/MM/yyyy");
         }
 
         private void cbTableType_SelectedIndexChanged(object sender, EventArgs e)

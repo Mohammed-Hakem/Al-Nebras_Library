@@ -39,7 +39,6 @@
             this.deactivateToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.createFineToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.lblTitle = new System.Windows.Forms.Label();
-            this.button1 = new System.Windows.Forms.Button();
             this.btnRefresh = new System.Windows.Forms.Button();
             this.dgvFinesTable = new System.Windows.Forms.DataGridView();
             this.cmsFinesMenu = new System.Windows.Forms.ContextMenuStrip(this.components);
@@ -127,7 +126,7 @@
             this.dgvAdmineDataTable.RowHeadersWidthSizeMode = System.Windows.Forms.DataGridViewRowHeadersWidthSizeMode.AutoSizeToAllHeaders;
             this.dgvAdmineDataTable.RowTemplate.Height = 37;
             this.dgvAdmineDataTable.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvAdmineDataTable.Size = new System.Drawing.Size(2492, 845);
+            this.dgvAdmineDataTable.Size = new System.Drawing.Size(2492, 1358);
             this.dgvAdmineDataTable.TabIndex = 36;
             // 
             // cmsReservationsMenu
@@ -163,17 +162,6 @@
             this.lblTitle.Size = new System.Drawing.Size(1235, 163);
             this.lblTitle.TabIndex = 41;
             this.lblTitle.Text = "Admin Dashboard";
-            // 
-            // button1
-            // 
-            this.button1.BackColor = System.Drawing.SystemColors.ControlLight;
-            this.button1.Font = new System.Drawing.Font("Microsoft Sans Serif", 16F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.button1.Location = new System.Drawing.Point(40, 1247);
-            this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(2492, 452);
-            this.button1.TabIndex = 42;
-            this.button1.Text = "Details";
-            this.button1.UseVisualStyleBackColor = false;
             // 
             // btnRefresh
             // 
@@ -218,12 +206,12 @@
             this.cmsFinesMenu.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.setAsPaidToolStripMenuItem});
             this.cmsFinesMenu.Name = "contextMenuStrip2";
-            this.cmsFinesMenu.Size = new System.Drawing.Size(331, 98);
+            this.cmsFinesMenu.Size = new System.Drawing.Size(225, 48);
             // 
             // setAsPaidToolStripMenuItem
             // 
             this.setAsPaidToolStripMenuItem.Name = "setAsPaidToolStripMenuItem";
-            this.setAsPaidToolStripMenuItem.Size = new System.Drawing.Size(330, 44);
+            this.setAsPaidToolStripMenuItem.Size = new System.Drawing.Size(224, 44);
             this.setAsPaidToolStripMenuItem.Text = "Set As Paid";
             this.setAsPaidToolStripMenuItem.Click += new System.EventHandler(this.setAsPaidToolStripMenuItem_Click);
             // 
@@ -232,7 +220,6 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(14F, 29F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(2572, 1921);
-            this.Controls.Add(this.button1);
             this.Controls.Add(this.lblTitle);
             this.Controls.Add(this.cbTableType);
             this.Controls.Add(this.btnRefresh);
@@ -264,7 +251,6 @@
         private System.Windows.Forms.ComboBox cbFilterBy;
         private System.Windows.Forms.DataGridView dgvAdmineDataTable;
         private System.Windows.Forms.Label lblTitle;
-        private System.Windows.Forms.Button button1;
         private System.Windows.Forms.ContextMenuStrip cmsReservationsMenu;
         private System.Windows.Forms.DataGridView dgvFinesTable;
         private System.Windows.Forms.ContextMenuStrip cmsFinesMenu;

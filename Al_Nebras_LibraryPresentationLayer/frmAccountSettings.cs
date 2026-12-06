@@ -114,7 +114,7 @@ namespace Al_Nebras_LibraryPresentationLayer
             {
                 ConvertToShowAccountInfoMode();
             }
-           
+            lblDate.Text = DateTime.Now.ToString("dd/MM/yyyy");
         }
 
         private void tbUserName_tbPassword_TextChanged(object sender, EventArgs e)
